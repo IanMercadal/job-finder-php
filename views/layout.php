@@ -1,3 +1,8 @@
+<?php
+use App\Access;
+
+$user = current_user();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,9 +25,16 @@
     <div class="page">
         <aside class="sidebar">
             <div class="sidebar-user">
-                <strong>Welcome!</strong>
+                <?php if ($user) { ?>
+                    <?php if ($user['role'] !== Access::ADMIN) { ?>
+                        <?= render('partials/photo', ['photo' => $user['photo'], 'class' => 'avatar']) ?>
+                    <?php } ?>
+                    <strong><?= e("{$user['name']} {$user['surname']}") ?></strong>
+                <?php } else { ?>
+                    <strong>Welcome!</strong>
+                <?php } ?>
             </div>
-            <?= render('partials/nav') ?>
+            <?= render('partials/nav', ['user' => $user]) ?>
         </aside>
 
         <main class="content">

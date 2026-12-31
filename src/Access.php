@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App;
+
+/** Who can open each page. A page that is not listed here is blocked for everyone. */
+final class Access
+{
+    public const EMPLOYEE = 'employee';
+    public const COMPANY = 'company';
+    public const ADMIN = 'admin';
+
+    private const EVERYONE = null;
+
+    private const PAGES = [
+        'index.php' => self::EVERYONE,
+        'jobs.php' => self::EVERYONE,
+        'job.php' => self::EVERYONE,
+        'companies.php' => self::EVERYONE,
+        'company.php' => self::EVERYONE,
+        'login.php' => self::EVERYONE,
+        'register.php' => self::EVERYONE,
+        'log_out.php' => self::EVERYONE,
+    ];
+
+    /** Where each role lands after the login. */
+    private const START_PAGES = [
+        self::EMPLOYEE => 'jobs.php',
+        self::COMPANY => 'jobs.php',
+        self::ADMIN => 'jobs.php',
+    ];
+
+    /** Menu of each role: page, icon and label. */
+    private const MENUS = [
+        'visitor' => [
+            ['index.php', 'home', 'Home'],
+            ['jobs.php', 'briefcase', 'Jobs'],
+            ['companies.php', 'companies', 'Companies'],
+        ],
+        self::EMPLOYEE => [
+            ['index.php', 'home', 'Home'],
+            ['jobs.php', 'briefcase', 'Jobs'],
+            ['companies.php', 'companies', 'Companies'],
+        ],
+        self::COMPANY => [
+            ['jobs.php', 'briefcase', 'Jobs'],
+            ['companies.php', 'companies', 'Companies'],
+        ],
+        self::ADMIN => [
+            ['jobs.php', 'briefcase', 'Jobs'],
+            ['companies.php', 'companies', 'Companies'],
+        ],
+    ];
+
+    public static function allows(string $page, ?string $role): bool
+    {
+        if (!array_key_exists($page, self::PAGES)) {
+            return false;
+        }
+
+        return self::PAGES[$page] === self::EVERYONE || self::PAGES[$page] === $role;
+    }
+
+    public static function menu(?string $role): array
+    {
+        return self::MENUS[$role ?? 'visitor'];
+    }
+
+    public static function startPage(string $role): string
+    {
+        return self::START_PAGES[$role];
+    }
+}

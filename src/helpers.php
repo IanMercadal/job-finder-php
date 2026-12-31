@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Access;
+use App\Models\User;
+
 // ---------- Database ----------
 
 /** One shared connection per request. */
@@ -161,6 +164,13 @@ function not_found(): never
     exit;
 }
 
+function forbidden(): never
+{
+    http_response_code(403);
+    view('message', 'Access denied', ['text' => 'Your account does not have access to this.']);
+    exit;
+}
+
 // ---------- Session ----------
 
 /** Stores a message that is shown once, on the next page. */
@@ -200,7 +210,52 @@ function verify_csrf(): void
     }
 }
 
+/** The logged in user, with the id of their company if they have one. Blocked users count as visitors. */
+function current_user(): ?array
+{
+    static $user = false;
+
+    if ($user === false) {
+        $id = $_SESSION['user_id'] ?? null;
+        $user = $id === null ? null : (new User(db()))->find($id);
+        if ($user !== null && $user['is_blocked']) {
+            $user = null;
+        }
+    }
+
+    return $user;
+}
+
+function has_role(string $role): bool
+{
+    return (current_user()['role'] ?? null) === $role;
+}
+
 function current_page(): string
 {
     return basename($_SERVER['SCRIPT_NAME']);
+}
+
+/** Remembers this page so the login can bring the visitor back to it. */
+function remember_page(): void
+{
+    $query = $_SERVER['QUERY_STRING'] ?? '';
+    $_SESSION['return_to'] = current_page() . ($query === '' ? '' : "?$query");
+}
+
+function ask_for_login(): never
+{
+    remember_page();
+    flash('Log in to continue.');
+    redirect('login.php');
+}
+
+/** Runs before every page. The rules are in App\Access. */
+function check_access(): void
+{
+    $user = current_user();
+
+    if (!Access::allows(current_page(), $user['role'] ?? null)) {
+        $user === null ? ask_for_login() : forbidden();
+    }
 }

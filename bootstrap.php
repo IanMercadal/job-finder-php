@@ -33,6 +33,8 @@ session_start([
     'use_strict_mode' => true,
 ]);
 
+check_access();
+
 if (is_post()) {
     verify_csrf();
 }
