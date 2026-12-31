@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App;
 
+use DateTime;
+
 /** Form rules. Every form method returns the errors indexed by field, or an empty array. */
 final class Validation
 {
@@ -26,6 +28,31 @@ final class Validation
             'surname' => self::text($data['surname'], 50),
             'email' => self::email($data['email']),
         ]);
+    }
+
+    public static function profile(array $data, array $professions): array
+    {
+        return self::contact($data) + array_filter([
+            'profession_id' => $data['profession_id'] ? self::choice($data['profession_id'], $professions) : null,
+        ]);
+    }
+
+    public static function experience(array $data, array $professions): array
+    {
+        $errors = [
+            'profession_id' => self::choice($data['profession_id'], $professions),
+            'company_name' => self::text($data['company_name'], 50),
+            'date_start' => self::date($data['date_start']),
+            'date_end' => $data['date_end'] === '' ? null : self::date($data['date_end']),
+            'description' => self::text($data['description'], 2000, required: false),
+        ];
+
+        if (!$errors['date_start'] && !$errors['date_end']
+            && $data['date_end'] !== '' && $data['date_end'] < $data['date_start']) {
+            $errors['date_end'] = 'The end date is before the start date.';
+        }
+
+        return array_filter($errors);
     }
 
     public static function password(string $password): ?string
@@ -57,5 +84,21 @@ final class Validation
         return filter_var($value, FILTER_VALIDATE_EMAIL) && strlen($value) <= 255
             ? null
             : 'Enter a valid email address.';
+    }
+
+    public static function date(string $value): ?string
+    {
+        $date = DateTime::createFromFormat('!Y-m-d', $value);
+
+        if (!$date || $date->format('Y-m-d') !== $value) {
+            return 'Enter a valid date.';
+        }
+
+        return $date > new DateTime() ? 'The date cannot be in the future.' : null;
+    }
+
+    private static function choice(int $id, array $options): ?string
+    {
+        return isset($options[$id]) ? null : 'Choose an option from the list.';
     }
 }

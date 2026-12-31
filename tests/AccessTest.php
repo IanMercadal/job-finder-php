@@ -22,6 +22,20 @@ final class AccessTest extends TestCase
         }
     }
 
+    public function testPrivatePagesBelongToOneRole(): void
+    {
+        $pages = [
+            'profile.php' => Access::EMPLOYEE,
+            'candidatures.php' => Access::EMPLOYEE,
+        ];
+
+        foreach ($pages as $page => $owner) {
+            foreach (self::ROLES as $role) {
+                $this->assertSame($role === $owner, Access::allows($page, $role), "$page for " . ($role ?? 'visitor'));
+            }
+        }
+    }
+
     public function testUnknownPagesAreBlocked(): void
     {
         foreach (self::ROLES as $role) {

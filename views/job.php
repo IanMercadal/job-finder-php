@@ -1,4 +1,7 @@
-<?php use App\Models\Job; ?>
+<?php
+use App\Models\Application;
+use App\Models\Job;
+?>
 <section class="panel">
     <div class="card-header split-header">
         <div>
@@ -14,6 +17,27 @@
             </h2>
             <p class="help"><?= e($job['location']) ?></p>
         </div>
+
+        <?php if ($state) { ?>
+            <?php [$label, $class] = Application::STATES[$state]; ?>
+            <div class="job-action">
+                <p>You applied to this job. <span class="tag <?= $class ?>"><?= $label ?></span></p>
+                <a class="link" href="candidatures.php">See all my candidatures</a>
+            </div>
+        <?php } elseif (!$isOpen) { ?>
+            <p class="job-action">This job is closed and does not accept applications.</p>
+        <?php } elseif ($isEmployee) { ?>
+            <form class="job-action" method="POST">
+                <?= csrf_field() ?>
+                <button class="button">Apply</button>
+                <p class="help">The company will see your profile and your email.</p>
+            </form>
+        <?php } elseif ($user === null) { ?>
+            <div class="job-action">
+                <a class="button" href="login.php">Log in to apply</a>
+                <p class="help">New here? <a class="link" href="register.php">Create an account</a></p>
+            </div>
+        <?php } ?>
     </div>
 
     <dl class="key-facts">
@@ -67,20 +91,30 @@
         <?php } ?>
     </div>
 
-    <?php if ($similar) { ?>
+    <?php if ($isEmployee || $similar) { ?>
         <aside>
-            <div class="card-header">
-                <h2>Similar jobs</h2>
-                <a class="link" href="jobs.php?profession=<?= $job['profession_id'] ?>">See all</a>
-            </div>
-            <?php foreach ($similar as $item) { ?>
-                <a class="card" href="job.php?id=<?= $item['id'] ?>">
-                    <div class="card-header">
-                        <h3><?= e($item['company']) ?></h3>
-                        <b><?= format_salary($item['salary']) ?></b>
-                    </div>
-                    <p class="card-company"><?= e($item['location']) ?>, <?= e($item['type']) ?></p>
-                </a>
+            <?php if ($isEmployee) { ?>
+                <section class="panel">
+                    <h2>Your experience and this job</h2>
+                    <?= render('partials/compare', ['job' => $job, 'experiences' => $experiences]) ?>
+                    <a class="link" href="profile.php">Update my profile</a>
+                </section>
+            <?php } ?>
+
+            <?php if ($similar) { ?>
+                <div class="card-header">
+                    <h2>Similar jobs</h2>
+                    <a class="link" href="jobs.php?profession=<?= $job['profession_id'] ?>">See all</a>
+                </div>
+                <?php foreach ($similar as $item) { ?>
+                    <a class="card" href="job.php?id=<?= $item['id'] ?>">
+                        <div class="card-header">
+                            <h3><?= e($item['company']) ?></h3>
+                            <b><?= format_salary($item['salary']) ?></b>
+                        </div>
+                        <p class="card-company"><?= e($item['location']) ?>, <?= e($item['type']) ?></p>
+                    </a>
+                <?php } ?>
             <?php } ?>
         </aside>
     <?php } ?>

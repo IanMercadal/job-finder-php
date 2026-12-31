@@ -41,4 +41,18 @@ final class ValidationTest extends TestCase
 
         $this->assertSame(['name', 'surname', 'email', 'role', 'repassword'], array_keys($errors));
     }
+
+    public function testExperienceCannotEndBeforeItStarts(): void
+    {
+        $data = ['profession_id' => 1, 'company_name' => 'Acme', 'date_start' => '2024-05-01', 'description' => ''];
+
+        $this->assertArrayHasKey('date_end', Validation::experience($data + ['date_end' => '2024-04-30'], [1 => 'Dev']));
+        $this->assertSame([], Validation::experience($data + ['date_end' => ''], [1 => 'Dev']));
+    }
+
+    public function testDateMustExist(): void
+    {
+        $this->assertNull(Validation::date('2024-02-29'));
+        $this->assertNotNull(Validation::date('2023-02-29'));
+    }
 }

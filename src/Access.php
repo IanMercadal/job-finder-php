@@ -22,6 +22,9 @@ final class Access
         'login.php' => self::EVERYONE,
         'register.php' => self::EVERYONE,
         'log_out.php' => self::EVERYONE,
+
+        'profile.php' => self::EMPLOYEE,
+        'candidatures.php' => self::EMPLOYEE,
     ];
 
     /** Where each role lands after the login. */
@@ -42,6 +45,8 @@ final class Access
             ['index.php', 'home', 'Home'],
             ['jobs.php', 'briefcase', 'Jobs'],
             ['companies.php', 'companies', 'Companies'],
+            ['candidatures.php', 'candidatures', 'Candidatures'],
+            ['profile.php', 'profile', 'Profile'],
         ],
         self::COMPANY => [
             ['jobs.php', 'briefcase', 'Jobs'],

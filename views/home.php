@@ -1,3 +1,4 @@
+<?php use App\Models\Application; ?>
 <section class="hero">
     <div>
         <p>See who is hiring and what they offer. When you find your job, apply in one click and follow every application.</p>
@@ -12,6 +13,25 @@
     </div>
     <img src="images/hero.svg" width="931" height="633" alt="">
 </section>
+
+<?php if ($user) { ?>
+    <?php $states = array_count_values(array_column($applications, 'state')); ?>
+    <section class="panel">
+        <div class="card-header">
+            <h2>Your candidatures</h2>
+            <a class="link" href="candidatures.php">See all</a>
+        </div>
+        <?php if ($states) { ?>
+            <dl class="key-facts">
+                <?php foreach (Application::STATES as $state => [$label]) { ?>
+                    <div><dt><?= $label ?></dt><dd><?= $states[$state] ?? 0 ?></dd></div>
+                <?php } ?>
+            </dl>
+        <?php } else { ?>
+            <p>You have not applied to any job yet. <a class="link" href="profile.php">Complete your profile</a> first: companies see it when you apply.</p>
+        <?php } ?>
+    </section>
+<?php } ?>
 
 <?php if ($latest) { ?>
     <section class="home-section">
@@ -46,4 +66,19 @@
     </section>
 <?php } else { ?>
     <?= render('partials/empty', ['text' => 'There are no open jobs yet.']) ?>
+<?php } ?>
+
+<?php if (!$user) { ?>
+    <div class="home-section grid grid-fill">
+        <section class="panel">
+            <h2>Are you looking for a job?</h2>
+            <p>Create a profile with your experience and keep all your applications in one place.</p>
+            <a class="button" href="register.php?role=employee">Create my profile</a>
+        </section>
+        <section class="panel">
+            <h2>Do you want to hire?</h2>
+            <p>Add your company, publish jobs and move candidates through the process.</p>
+            <a class="button" href="register.php?role=company">Publish a job</a>
+        </section>
+    </div>
 <?php } ?>

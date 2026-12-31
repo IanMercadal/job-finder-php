@@ -53,6 +53,35 @@ final class User
         );
     }
 
+    /** Returns false when the email belongs to another user. */
+    public function updateDetails(int $id, array $data): bool
+    {
+        return $this->saveUniqueEmail(
+            'UPDATE users
+             SET name = ?, surname = ?, email = ?, profession_id = ?, is_working = ?, is_looking = ?
+             WHERE id = ?',
+            [
+                $data['name'],
+                $data['surname'],
+                $data['email'],
+                $data['profession_id'] ?: null,
+                $data['is_working'],
+                $data['is_looking'],
+                $id,
+            ]
+        );
+    }
+
+    public function updatePhoto(int $id, ?string $photo): void
+    {
+        $this->db->prepare('UPDATE users SET photo = ? WHERE id = ?')->execute([$photo, $id]);
+    }
+
+    public function updateDescription(int $id, string $description): void
+    {
+        $this->db->prepare('UPDATE users SET description = ? WHERE id = ?')->execute([$description, $id]);
+    }
+
     private function saveUniqueEmail(string $sql, array $values): bool
     {
         try {
