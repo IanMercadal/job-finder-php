@@ -18,7 +18,12 @@ use App\Models\Job;
             <p class="help"><?= e($job['location']) ?></p>
         </div>
 
-        <?php if ($state) { ?>
+        <?php if ($isOwner) { ?>
+            <div class="job-action">
+                <a class="button" href="edit_job.php?id=<?= $job['id'] ?>">Edit job</a>
+                <a class="button" href="candidates.php?job=<?= $job['id'] ?>">See candidates</a>
+            </div>
+        <?php } elseif ($state) { ?>
             <?php [$label, $class] = Application::STATES[$state]; ?>
             <div class="job-action">
                 <p>You applied to this job. <span class="tag <?= $class ?>"><?= $label ?></span></p>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Models\Job;
 use DateTime;
 
 /** Form rules. Every form method returns the errors indexed by field, or an empty array. */
@@ -55,6 +56,41 @@ final class Validation
         return array_filter($errors);
     }
 
+    public static function company(array $data, array $sectors): array
+    {
+        return array_filter([
+            'name' => self::text($data['name'], 50),
+            'founded' => $data['founded'] === '' ? null : self::date($data['founded']),
+            'location' => self::text($data['location'], 50),
+            'employees' => $data['employees'] === '' ? null : self::number($data['employees'], 1, 1_000_000),
+            'sector_id' => self::choice($data['sector_id'], $sectors),
+            'description' => self::text($data['description'], 2000, required: false),
+        ]);
+    }
+
+    public static function job(array $data, array $professions, array $types, array $technologies, array $languages): array
+    {
+        $errors = [
+            'profession_id' => self::choice($data['profession_id'], $professions),
+            'type_id' => self::choice($data['type_id'], $types),
+            'salary' => self::number($data['salary'], 1, 1_000_000),
+            'experience' => self::number($data['experience'], 0, 50),
+            'description' => self::text($data['description'], 5000),
+        ];
+
+        if (!$data['technologies'] || array_diff($data['technologies'], array_keys($technologies))) {
+            $errors['technologies'] = 'Choose at least one technology from the list.';
+        }
+
+        foreach ($data['languages'] as $id => $level) {
+            if (!isset($languages[$id]) || !is_string($level) || !isset(Job::LANGUAGE_LEVELS[$level])) {
+                $errors['languages'] = 'Choose languages and levels from the list.';
+            }
+        }
+
+        return array_filter($errors);
+    }
+
     public static function password(string $password): ?string
     {
         $isStrong = mb_strlen($password) >= 8
@@ -84,6 +120,15 @@ final class Validation
         return filter_var($value, FILTER_VALIDATE_EMAIL) && strlen($value) <= 255
             ? null
             : 'Enter a valid email address.';
+    }
+
+    public static function number(string $value, int $min, int $max): ?string
+    {
+        $options = ['options' => ['min_range' => $min, 'max_range' => $max]];
+
+        return filter_var($value, FILTER_VALIDATE_INT, $options) === false
+            ? 'Enter a whole number between ' . number_format($min) . ' and ' . number_format($max) . '.'
+            : null;
     }
 
     public static function date(string $value): ?string

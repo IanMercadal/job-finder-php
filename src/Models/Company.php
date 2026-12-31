@@ -50,4 +50,30 @@ final class Company
 
         return $query->fetch() ?: null;
     }
+
+    /** Creates the company of a user, or updates it when it already exists. */
+    public function save(int $userId, ?int $companyId, array $data): void
+    {
+        $sql = $companyId === null
+            ? 'INSERT INTO companies (name, founded, location, employees, sector_id, description, user_id)
+               VALUES (?, ?, ?, ?, ?, ?, ?)'
+            : 'UPDATE companies
+               SET name = ?, founded = ?, location = ?, employees = ?, sector_id = ?, description = ?
+               WHERE user_id = ?';
+
+        $this->db->prepare($sql)->execute([
+            $data['name'],
+            $data['founded'] ?: null,
+            $data['location'],
+            $data['employees'] ?: null,
+            $data['sector_id'],
+            $data['description'],
+            $userId,
+        ]);
+    }
+
+    public function updateBanner(int $userId, ?string $banner): void
+    {
+        $this->db->prepare('UPDATE companies SET banner = ? WHERE user_id = ?')->execute([$banner, $userId]);
+    }
 }

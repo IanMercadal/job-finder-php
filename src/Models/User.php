@@ -72,6 +72,15 @@ final class User
         );
     }
 
+    /** Contact person of a company. Returns false when the email belongs to another user. */
+    public function updateContact(int $id, array $data): bool
+    {
+        return $this->saveUniqueEmail(
+            'UPDATE users SET name = ?, surname = ?, email = ? WHERE id = ?',
+            [$data['name'], $data['surname'], $data['email'], $id]
+        );
+    }
+
     public function updatePhoto(int $id, ?string $photo): void
     {
         $this->db->prepare('UPDATE users SET photo = ? WHERE id = ?')->execute([$photo, $id]);

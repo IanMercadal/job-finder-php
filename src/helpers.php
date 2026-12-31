@@ -259,3 +259,16 @@ function check_access(): void
         $user === null ? ask_for_login() : forbidden();
     }
 }
+
+/** The user of a company page, once their company exists. */
+function require_company(): array
+{
+    $user = current_user();
+
+    if (!$user['company_id']) {
+        flash('Add your company first. Then you can publish jobs.');
+        redirect('company_profile.php');
+    }
+
+    return $user;
+}

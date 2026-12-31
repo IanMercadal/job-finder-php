@@ -7,6 +7,7 @@ namespace App\Models;
 use App\JobFilters;
 use App\Paginator;
 use PDO;
+use Throwable;
 
 final class Job
 {
@@ -130,6 +131,85 @@ final class Job
         $query->execute([$id]);
 
         return $query->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    /** Data for the edit form, or null when the job belongs to another company. */
+    public function findForEdit(int $id, int $companyId): ?array
+    {
+        $query = $this->db->prepare(
+            'SELECT profession_id, type_id, salary, experience, description FROM jobs WHERE id = ? AND company_id = ?'
+        );
+        $query->execute([$id, $companyId]);
+        $job = $query->fetch();
+
+        if (!$job) {
+            return null;
+        }
+
+        $technologies = $this->db->prepare('SELECT technology_id FROM job_technology WHERE job_id = ?');
+        $technologies->execute([$id]);
+        $languages = $this->db->prepare('SELECT language_id, level FROM job_language WHERE job_id = ?');
+        $languages->execute([$id]);
+
+        return $job + [
+            'technologies' => $technologies->fetchAll(PDO::FETCH_COLUMN),
+            'languages' => $languages->fetchAll(PDO::FETCH_KEY_PAIR),
+        ];
+    }
+
+    /** Creates a job, or updates it when it has an id. Saves everything or nothing. */
+    public function save(?int $id, int $companyId, array $data): int
+    {
+        $sql = $id === null
+            ? 'INSERT INTO jobs (profession_id, type_id, salary, experience, description, company_id)
+               VALUES (?, ?, ?, ?, ?, ?)'
+            : 'UPDATE jobs
+               SET profession_id = ?, type_id = ?, salary = ?, experience = ?, description = ?
+               WHERE company_id = ? AND id = ?';
+        $values = [
+            $data['profession_id'],
+            $data['type_id'],
+            $data['salary'],
+            $data['experience'],
+            $data['description'],
+            $companyId,
+        ];
+
+        $this->db->beginTransaction();
+
+        try {
+            $this->db->prepare($sql)->execute($id === null ? $values : [...$values, $id]);
+
+            if ($id === null) {
+                $id = (int) $this->db->lastInsertId();
+            } else {
+                $this->db->prepare('DELETE FROM job_technology WHERE job_id = ?')->execute([$id]);
+                $this->db->prepare('DELETE FROM job_language WHERE job_id = ?')->execute([$id]);
+            }
+
+            $technology = $this->db->prepare('INSERT INTO job_technology (job_id, technology_id) VALUES (?, ?)');
+            foreach ($data['technologies'] as $technologyId) {
+                $technology->execute([$id, $technologyId]);
+            }
+
+            $language = $this->db->prepare('INSERT INTO job_language (job_id, language_id, level) VALUES (?, ?, ?)');
+            foreach ($data['languages'] as $languageId => $level) {
+                $language->execute([$id, $languageId, $level]);
+            }
+
+            $this->db->commit();
+
+            return $id;
+        } catch (Throwable $error) {
+            $this->db->rollBack();
+            throw $error;
+        }
+    }
+
+    public function setActive(int $id, int $companyId, bool $isActive): void
+    {
+        $this->db->prepare('UPDATE jobs SET is_active = ? WHERE id = ? AND company_id = ?')
+            ->execute([(int) $isActive, $id, $companyId]);
     }
 
     /** @return array{string, array} SQL conditions and their values */

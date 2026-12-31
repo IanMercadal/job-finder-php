@@ -55,4 +55,32 @@ final class ValidationTest extends TestCase
         $this->assertNull(Validation::date('2024-02-29'));
         $this->assertNotNull(Validation::date('2023-02-29'));
     }
+
+    #[DataProvider('jobLanguages')]
+    public function testJobLanguages(array $languages, bool $isValid): void
+    {
+        $data = [
+            'profession_id' => 1,
+            'type_id' => 1,
+            'salary' => '35000',
+            'experience' => '0',
+            'description' => 'A job',
+            'technologies' => [1],
+            'languages' => $languages,
+        ];
+        $errors = Validation::job($data, [1 => 'Dev'], [1 => 'Remote'], [1 => 'PHP'], [1 => 'English', 2 => 'Spanish']);
+
+        $this->assertSame($isValid ? [] : ['languages'], array_keys($errors));
+    }
+
+    public static function jobLanguages(): array
+    {
+        return [
+            'none is fine' => [[], true],
+            'several' => [[1 => 'B2', 2 => 'C1'], true],
+            'unknown language' => [[9 => 'B2'], false],
+            'unknown level' => [[1 => 'Z9'], false],
+            'list instead of a level' => [[1 => ['B2']], false],
+        ];
+    }
 }

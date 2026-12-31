@@ -25,12 +25,19 @@ final class Access
 
         'profile.php' => self::EMPLOYEE,
         'candidatures.php' => self::EMPLOYEE,
+
+        'company_jobs.php' => self::COMPANY,
+        'create_job.php' => self::COMPANY,
+        'edit_job.php' => self::COMPANY,
+        'candidates.php' => self::COMPANY,
+        'candidate.php' => self::COMPANY,
+        'company_profile.php' => self::COMPANY,
     ];
 
     /** Where each role lands after the login. */
     private const START_PAGES = [
         self::EMPLOYEE => 'jobs.php',
-        self::COMPANY => 'jobs.php',
+        self::COMPANY => 'company_jobs.php',
         self::ADMIN => 'jobs.php',
     ];
 
@@ -49,8 +56,9 @@ final class Access
             ['profile.php', 'profile', 'Profile'],
         ],
         self::COMPANY => [
-            ['jobs.php', 'briefcase', 'Jobs'],
-            ['companies.php', 'companies', 'Companies'],
+            ['company_jobs.php', 'briefcase', 'My jobs'],
+            ['candidates.php', 'users', 'Candidates'],
+            ['company_profile.php', 'company', 'My company'],
         ],
         self::ADMIN => [
             ['jobs.php', 'briefcase', 'Jobs'],
