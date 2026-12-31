@@ -2,6 +2,46 @@
 
 declare(strict_types=1);
 
+// ---------- Database ----------
+
+/** One shared connection per request. */
+function db(): PDO
+{
+    static $pdo = null;
+
+    if ($pdo === null) {
+        $file = dirname(__DIR__) . '/config.php';
+        if (!is_file($file)) {
+            throw new RuntimeException('config.php is missing. Copy config.example.php to config.php.');
+        }
+
+        $config = require $file;
+        $pdo = new PDO(
+            "mysql:host={$config['host']};port={$config['port']};dbname={$config['database']};charset=utf8mb4",
+            $config['user'],
+            $config['password'],
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]
+        );
+    }
+
+    return $pdo;
+}
+
+function is_duplicate_key(PDOException $error): bool
+{
+    return ($error->errorInfo[1] ?? null) === 1062;
+}
+
+/** Value for a LIKE that finds the text anywhere. The symbols % and _ are searched as they are. */
+function like(string $text): string
+{
+    return '%' . addcslashes($text, '%_\\') . '%';
+}
+
 // ---------- Views ----------
 
 /** Escapes a value before printing it as HTML. */
