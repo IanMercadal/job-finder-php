@@ -1,0 +1,1077 @@
+:root {
+    --primary: #004643;
+    --accent: #3c847c;
+    --info: #2f6fb5;
+    --danger: #c23b3c;
+    --warning: #f0d95b;
+    --text: #333333;
+    --muted: #5f6b6a;
+    --line: #dfe5e4;
+    --field: #f3f5f5;
+}
+
+/* BASE */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    max-width: 1120px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: #eeeeee;
+    color: var(--text);
+    font-family: "Nunito Sans", sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+h1 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--primary);
+    font-size: 1.4rem;
+}
+
+h2 {
+    font-size: 1.15rem;
+}
+
+h3 {
+    font-size: 1rem;
+}
+
+p {
+    margin: 0.5rem 0;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--info);
+    outline-offset: 2px;
+}
+
+.link {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.icon {
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* LAYOUT */
+.header {
+    padding: 0.6rem 1rem;
+    background-color: var(--primary);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.page {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    background-color: white;
+}
+
+.sidebar {
+    padding: 1rem 0.6rem;
+    border-right: 2px solid #f1f1f1;
+}
+
+.sidebar-user {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 3rem;
+    padding-bottom: 0.6rem;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.content {
+    padding: 1rem;
+    background-color: white;
+    /* A very long word never makes the page wider than a phone. */
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--primary);
+    color: var(--primary);
+    text-align: center;
+}
+
+.avatar, .photo {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e7f1ef;
+    color: var(--accent);
+    object-fit: cover;
+}
+
+/* NAVIGATION */
+.nav-link {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    border-bottom: 1px solid var(--primary);
+    background-color: white;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-account {
+    margin: 0;
+}
+
+.nav-link .icon {
+    color: var(--accent);
+}
+
+.nav-link:hover, .nav-link[aria-current] {
+    background-color: var(--primary);
+    color: white;
+}
+
+.nav-log-in {
+    background-color: var(--info);
+    color: white;
+}
+
+.nav-log-out {
+    background-color: var(--danger);
+    color: white;
+}
+
+.nav-link:hover .icon, .nav-link[aria-current] .icon, .nav-log-in .icon, .nav-log-out .icon {
+    color: white;
+}
+
+/* FORMS */
+form {
+    margin: 1rem 0;
+}
+
+.field {
+    margin-bottom: 0.8rem;
+}
+
+.field label, legend {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.field input, .field select, .field textarea {
+    display: block;
+    width: 100%;
+    min-height: 2.4rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line);
+    background-color: var(--field);
+    color: var(--text);
+    font: inherit;
+}
+
+.field textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.photo {
+    width: 5.5rem;
+    height: 5.5rem;
+}
+
+.photo .icon {
+    width: 50%;
+    height: 50%;
+}
+
+.image-field {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.image-field > div {
+    display: flex;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 1rem;
+    min-width: 0;
+}
+
+.image-field .field {
+    width: 100%;
+    margin: 0;
+}
+
+.banner {
+    width: 15rem;
+    aspect-ratio: 4;
+    object-fit: cover;
+}
+
+.banner-field {
+    flex-wrap: wrap;
+}
+
+.banner-field > div {
+    flex-basis: 18rem;
+}
+
+::file-selector-button {
+    margin-right: 0.6rem;
+    padding: 0.1rem 0.7rem;
+    border: 1px solid var(--primary);
+    background-color: white;
+    color: var(--primary);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+fieldset {
+    margin: 0 0 1rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--line);
+}
+
+.checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+}
+
+.inline-form {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-end;
+}
+
+.help {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.error {
+    margin: 0.2rem 0 0;
+    color: var(--danger);
+    font-weight: bold;
+}
+
+.flash {
+    padding: 0.6rem 1rem;
+    border-left: 4px solid var(--accent);
+    background-color: #e7f1ef;
+    color: var(--primary);
+}
+
+.button {
+    display: inline-block;
+    min-height: 2.4rem;
+    padding: 0.4rem 1.2rem;
+    border: none;
+    background-color: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: var(--accent);
+}
+
+.button + .button {
+    margin-left: 0.5rem;
+}
+
+.button + .link {
+    margin-left: 1rem;
+}
+
+.button-danger {
+    background-color: var(--danger);
+}
+
+.button-icon {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* WINDOWS */
+.modal {
+    width: min(42rem, 100% - 2rem);
+    max-height: calc(100% - 2rem);
+    padding: 1.5rem;
+    border: none;
+    color: var(--text);
+    box-shadow: rgba(0, 0, 0, 0.3) 0 10px 40px;
+}
+
+.modal-small {
+    width: min(26rem, 100% - 2rem);
+}
+
+.modal:focus {
+    outline: none;
+}
+
+.modal::backdrop, .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Sent open by the server. It looks like the ones opened by the browser. */
+.modal-open, .modal-backdrop {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+}
+
+.modal-open {
+    height: fit-content;
+    margin: auto;
+    background-color: white;
+    overflow: auto;
+}
+
+.modal form {
+    margin-bottom: 0;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-close {
+    display: flex;
+    padding: 0.4rem;
+    border: none;
+    background: none;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* FILTERS */
+.filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.filter-tag {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--accent);
+    background-color: #e7f1ef;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.filter-tag:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* CARDS AND LISTS */
+.card, .panel {
+    display: block;
+    margin: 0.8rem 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    box-shadow: rgba(0, 0, 0, 0.05) 0 6px 24px;
+}
+
+.card:hover {
+    border-color: var(--primary);
+    background-color: #f2f8f7;
+}
+
+.card-header {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-company {
+    margin: 0.2rem 0;
+    color: var(--muted);
+}
+
+.panel h2 {
+    margin-top: 1rem;
+}
+
+.card-header h2 {
+    margin-top: 0;
+}
+
+.card-header h2 + .link, .card-header b {
+    flex-shrink: 0;
+}
+
+.facts, .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin: 0.4rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.facts b, .chips b {
+    color: var(--primary);
+}
+
+.chips li {
+    padding: 0.2rem 0.8rem;
+    border: 1px solid var(--line);
+    background-color: var(--field);
+}
+
+.facts-icons li {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.states {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.states p {
+    width: 100%;
+    margin: 0;
+}
+
+.state {
+    min-height: 2.4rem;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid transparent;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* The current state takes the colour of its tag. */
+.state[aria-pressed="false"] {
+    border-color: var(--primary);
+    background-color: white;
+    color: var(--primary);
+}
+
+.state[aria-pressed="false"]:hover {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tag {
+    flex-shrink: 0;
+    padding: 0.1rem 0.8rem;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.tag-success {
+    background-color: var(--primary);
+}
+
+.tag-info {
+    background-color: var(--info);
+}
+
+.tag-warning {
+    background-color: var(--warning);
+    color: var(--text);
+}
+
+.tag-danger {
+    background-color: var(--danger);
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.row form {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.grid-medium {
+    gap: 0.4rem 1.5rem;
+}
+
+.grid-small {
+    gap: 0 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+
+/* The fields of each row take the whole width. */
+.grid-fill {
+    gap: 0 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.tile {
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    box-shadow: rgba(60, 64, 67, 0.15) 0 2px 6px 2px;
+    text-align: center;
+}
+
+.tile:hover {
+    border-color: var(--primary);
+    background-color: #f2f8f7;
+}
+
+.tile .icon {
+    color: var(--accent);
+}
+
+.empty {
+    padding: 1rem;
+    text-align: center;
+}
+
+.pagination {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.pagination a {
+    min-width: 2.4rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-weight: bold;
+    text-align: center;
+}
+
+.pagination a:hover, .pagination a[aria-current] {
+    background-color: var(--primary);
+    color: white;
+}
+
+.option {
+    display: block;
+}
+
+/* PAGES */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.steps li {
+    position: relative;
+    padding: 0 0.4rem;
+    color: var(--muted);
+}
+
+/* Line that joins each step with the one before. */
+.steps li + li::before {
+    position: absolute;
+    top: 1.1rem;
+    right: calc(50% + 1.6rem);
+    left: calc(-50% + 1.6rem);
+    border-top: 2px solid var(--line);
+    content: "";
+}
+
+.steps b, .steps .help {
+    display: block;
+}
+
+.step-number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0 auto 0.4rem;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.steps .is-done .step-number {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.steps [aria-current] b {
+    color: var(--primary);
+}
+
+.steps [aria-current] .step-number {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: white;
+}
+
+.auth {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+}
+
+.auth form {
+    margin-top: 0;
+}
+
+.auth .grid-small, .profile .grid-small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.questions {
+    margin: 0;
+}
+
+.questions h2 {
+    margin-top: 0;
+}
+
+.questions details {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.questions details:last-child {
+    border-bottom: none;
+}
+
+.questions summary, .profile summary {
+    color: var(--primary);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* The title of the home page is larger than the others. */
+h1:has(~ .hero) {
+    margin-bottom: 0.6rem;
+    padding: 0;
+    border: none;
+    font-size: 2rem;
+}
+
+.hero {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    padding: 1.2rem;
+    background-color: #e7f1ef;
+}
+
+.hero p {
+    margin-top: 0;
+}
+
+.hero .key-facts {
+    margin-bottom: 1.2rem;
+}
+
+.hero .key-facts dd {
+    font-size: 1.6rem;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+}
+
+.home-section {
+    margin-top: 1.5rem;
+}
+
+.home-section .grid {
+    margin-top: 0.8rem;
+}
+
+.home-section.grid-fill, .home-section .grid-fill {
+    gap: 1rem;
+}
+
+.home-section .card, .home-section .panel {
+    margin: 0;
+}
+
+.home-section .panel h2 {
+    margin-top: 0;
+}
+
+.company-banner {
+    display: block;
+    width: 100%;
+    height: 220px;
+    margin-bottom: 1rem;
+    background-color: var(--accent);
+    object-fit: cover;
+}
+
+/* The form fills the page: the description takes the height that is left. */
+.content:has(> .company-form), .company-form, .company-form > .panel:first-of-type, .company-form .panel > .field {
+    display: flex;
+    flex-direction: column;
+}
+
+.company-form, .company-form > .panel:first-of-type, .company-form .panel > .field, .company-form textarea {
+    flex-grow: 1;
+}
+
+.company-form textarea {
+    min-height: 4.2rem;
+}
+
+.company-form {
+    margin: 0;
+}
+
+.company-form .panel {
+    margin: 0 0 1rem;
+}
+
+.company-form .card-header {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.company-form .button {
+    align-self: flex-start;
+}
+
+.split {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+    margin-top: 1.2rem;
+}
+
+/* The comparison comes first in the page, so on a phone it is above the experience. */
+.split > aside {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* Without a second column, the first one takes the whole width. */
+.split > :only-child {
+    grid-column: 1 / -1;
+}
+
+.split .panel:first-child {
+    margin-top: 0;
+}
+
+.split .panel h2:first-child {
+    margin-top: 0;
+}
+
+.split p + h2, .split ul + h2, .split ul + .panel {
+    margin-top: 1.2rem;
+}
+
+.split-header {
+    flex-wrap: wrap;
+}
+
+.split-header > div {
+    flex: 1 1 10rem;
+}
+
+.candidate-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+}
+
+.candidate-nav span {
+    margin-left: auto;
+    color: var(--muted);
+}
+
+.split-header > .job-action {
+    flex: 0 1 auto;
+    margin: 0;
+    text-align: right;
+}
+
+.job-action p {
+    margin: 0.3rem 0;
+}
+
+.key-facts {
+    display: grid;
+    gap: 0.8rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    margin: 0.8rem 0 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.key-facts dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.key-facts dd {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.compare {
+    margin: 0 0 1rem;
+}
+
+.compare div {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.compare dd {
+    flex-shrink: 0;
+    margin: 0;
+    font-weight: bold;
+    text-align: right;
+}
+
+.is-enough {
+    color: var(--primary);
+}
+
+.is-short {
+    color: var(--danger);
+}
+
+.timeline {
+    margin-top: 0.8rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+}
+
+.timeline p {
+    margin: 0.2rem 0;
+}
+
+.profile {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+}
+
+.profile > .panel {
+    margin: 0;
+}
+
+.profile > div > form:first-child {
+    margin-top: 0;
+}
+
+.profile .image-field {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.profile .photo {
+    align-self: center;
+    width: 160px;
+    height: 160px;
+    border-radius: 0;
+}
+
+@media (max-width: 860px) {
+    .page, .hero, .profile, .split, .auth {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero img {
+        display: none;
+    }
+
+    .steps b {
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+
+    .steps .help {
+        display: none;
+    }
+
+    .split > aside {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    /* The menu becomes a bar at the bottom, always in view and close to the thumb. */
+    html {
+        scroll-padding-bottom: 5rem;
+    }
+
+    body {
+        padding-bottom: 4rem;
+    }
+
+    .sidebar {
+        display: contents;
+    }
+
+    .sidebar-user {
+        display: none;
+    }
+
+    .nav {
+        position: fixed;
+        z-index: 1;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        height: 4rem;
+        background-color: white;
+        box-shadow: rgba(0, 0, 0, 0.15) 0 -2px 10px;
+    }
+
+    .nav .nav-link {
+        flex: 1;
+        flex-direction: column;
+        gap: 0;
+        justify-content: center;
+        padding: 0;
+        border-top: 3px solid transparent;
+        border-bottom: none;
+        /* Five names fit in the narrowest phones. */
+        font-size: clamp(0.65rem, 3.1vw, 0.85rem);
+    }
+
+    .nav .nav-link:hover, .nav .nav-link[aria-current] {
+        border-top-color: var(--primary);
+        background-color: #e7f1ef;
+        color: var(--primary);
+    }
+
+    .nav .nav-link .icon {
+        color: var(--primary);
+    }
+
+    /* The account goes to the header. */
+    .header {
+        font-size: 1.5rem;
+        text-align: left;
+    }
+
+    .nav-account {
+        position: absolute;
+        top: 0.7rem;
+        right: 1rem;
+    }
+
+    .nav-account .nav-link {
+        gap: 0.4rem;
+        padding: 0.2rem 0.8rem;
+        border: 1px solid white;
+        background-color: transparent;
+        color: white;
+        font-weight: bold;
+    }
+}
+
+@media (max-width: 500px) {
+    .banner {
+        width: 100%;
+    }
+
+    .profile .grid-small {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split-header > .job-action {
+        text-align: left;
+    }
+}

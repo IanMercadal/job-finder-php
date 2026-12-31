@@ -1,0 +1,4 @@
+# The project folder takes you to public/. Nothing else here is for the browser: code, configuration and database files.
+RewriteEngine On
+RewriteRule ^$ %{REQUEST_URI}public/ [R,L]
+RewriteRule !^public(/|$) - [F]

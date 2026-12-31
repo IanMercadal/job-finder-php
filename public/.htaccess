@@ -1,0 +1,12 @@
+# Nobody can list the files of a folder.
+Options -Indexes
+
+# The application only saves JPG images here. Anything else is not served.
+RedirectMatch 403 (?i)/uploads/(?!\w+\.jpg$)
+
+<IfModule php_module>
+    # The warning of a form that is too large would come out before the application starts.
+    php_flag display_errors Off
+    php_value upload_max_filesize 5M
+    php_value post_max_size 12M
+</IfModule>
