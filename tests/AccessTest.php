@@ -33,6 +33,9 @@ final class AccessTest extends TestCase
             'candidates.php' => Access::COMPANY,
             'candidate.php' => Access::COMPANY,
             'company_profile.php' => Access::COMPANY,
+            'admin_users.php' => Access::ADMIN,
+            'admin_jobs.php' => Access::ADMIN,
+            'admin_lists.php' => Access::ADMIN,
         ];
 
         foreach ($pages as $page => $owner) {

@@ -45,6 +45,21 @@ final class Job
         return $this->paginate("j.is_visible = 1 AND $where", $values, 'j.is_active DESC, j.created_at DESC, j.id DESC', $page);
     }
 
+    /** Every job, blocked ones included, for the admin. */
+    public function all(JobFilters $filters, int $page): array
+    {
+        [$where, $values] = $this->conditions($filters);
+
+        return $this->paginate($where, $values, 'j.created_at DESC, j.id DESC', $page);
+    }
+
+    /** Companies with jobs, to suggest them in the search form of the admin. */
+    public function companies(): array
+    {
+        return $this->db->query('SELECT DISTINCT company FROM job_details ORDER BY company')
+            ->fetchAll(PDO::FETCH_COLUMN);
+    }
+
     /** Places with visible jobs, to suggest them in the search forms. */
     public function locations(): array
     {
@@ -210,6 +225,12 @@ final class Job
     {
         $this->db->prepare('UPDATE jobs SET is_active = ? WHERE id = ? AND company_id = ?')
             ->execute([(int) $isActive, $id, $companyId]);
+    }
+
+    /** Set by an admin. The company cannot undo it. */
+    public function setBlocked(int $id, bool $isBlocked): void
+    {
+        $this->db->prepare('UPDATE jobs SET is_blocked = ? WHERE id = ?')->execute([(int) $isBlocked, $id]);
     }
 
     /** @return array{string, array} SQL conditions and their values */

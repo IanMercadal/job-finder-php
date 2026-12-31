@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Paginator;
 use PDO;
 use PDOException;
 
@@ -84,6 +85,29 @@ final class User
     public function updatePhoto(int $id, ?string $photo): void
     {
         $this->db->prepare('UPDATE users SET photo = ? WHERE id = ?')->execute([$photo, $id]);
+    }
+
+    /** One page of users for the admin, filtered by role and by a text in the name, email or company. */
+    public function search(string $role, string $text, int $page): array
+    {
+        return Paginator::run(
+            $this->db,
+            'u.id, u.role, u.is_blocked, u.name, u.surname, u.email, u.created_at, c.name AS company',
+            "users u
+             LEFT JOIN companies c ON c.user_id = u.id
+             WHERE (? = '' OR u.role = ?)
+               AND CONCAT_WS(' ', u.name, u.surname, u.email, c.name) LIKE ?",
+            [$role, $role, like($text)],
+            'u.role, u.name, u.surname, u.id',
+            $page
+        );
+    }
+
+    /** Admins cannot be blocked, so nobody can lock the site. */
+    public function setBlocked(int $id, bool $isBlocked): void
+    {
+        $this->db->prepare("UPDATE users SET is_blocked = ? WHERE id = ? AND role <> 'admin'")
+            ->execute([(int) $isBlocked, $id]);
     }
 
     public function updateDescription(int $id, string $description): void

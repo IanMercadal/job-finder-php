@@ -32,13 +32,17 @@ final class Access
         'candidates.php' => self::COMPANY,
         'candidate.php' => self::COMPANY,
         'company_profile.php' => self::COMPANY,
+
+        'admin_users.php' => self::ADMIN,
+        'admin_jobs.php' => self::ADMIN,
+        'admin_lists.php' => self::ADMIN,
     ];
 
     /** Where each role lands after the login. */
     private const START_PAGES = [
         self::EMPLOYEE => 'jobs.php',
         self::COMPANY => 'company_jobs.php',
-        self::ADMIN => 'jobs.php',
+        self::ADMIN => 'admin_users.php',
     ];
 
     /** Menu of each role: page, icon and label. */
@@ -61,8 +65,9 @@ final class Access
             ['company_profile.php', 'company', 'My company'],
         ],
         self::ADMIN => [
-            ['jobs.php', 'briefcase', 'Jobs'],
-            ['companies.php', 'companies', 'Companies'],
+            ['admin_users.php', 'users', 'Users'],
+            ['admin_jobs.php', 'briefcase', 'Jobs'],
+            ['admin_lists.php', 'candidatures', 'Lists'],
         ],
     ];
 
