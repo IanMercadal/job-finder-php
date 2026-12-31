@@ -1,6 +1,8 @@
 <?php
 $links = [
     ['index.php', 'home', 'Home'],
+    ['jobs.php', 'briefcase', 'Jobs'],
+    ['companies.php', 'companies', 'Companies'],
 ];
 ?>
 <nav class="nav" aria-label="Main">
